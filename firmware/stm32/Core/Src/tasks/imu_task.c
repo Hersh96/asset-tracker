@@ -1,5 +1,6 @@
 #include "tasks/imu_task.h"
 #include "drivers/mpu6050.h"
+#include "tasks/watchdog_task.h"
 #include "types.h"
 #include "main.h"
 #include <math.h>
@@ -29,6 +30,7 @@ void IMU_Task(void *pvParameters) {
                 ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(500));
             }
         }
+        heartbeat_set(HB_IMU_TASK);
         vTaskDelayUntil(&wake, period);
     }
 }

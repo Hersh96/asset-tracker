@@ -1,6 +1,7 @@
 #include "tasks/state_machine_task.h"
 #include "tasks/gps_task.h"
 #include "tasks/classifier_task.h"
+#include "tasks/watchdog_task.h"
 #include "protocol/uart_frame.h"
 #include "types.h"
 #include "FreeRTOS.h"
@@ -75,6 +76,7 @@ void StateMachine_Task(void *pvParameters) {
             send_telemetry(&t);
             last_send = now;
         }
+        heartbeat_set(HB_SM_TASK);
         vTaskDelay(pdMS_TO_TICKS(200));
     }
 }

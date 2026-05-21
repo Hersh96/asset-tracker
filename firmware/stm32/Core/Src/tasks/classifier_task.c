@@ -1,6 +1,7 @@
 #include "tasks/classifier_task.h"
 #include "tasks/imu_task.h"
 #include "tasks/gps_task.h"
+#include "tasks/watchdog_task.h"
 #include "classifier/motion_classifier.h"
 #include "types.h"
 #include "task.h"
@@ -20,5 +21,6 @@ void Classifier_Task(void *pvParameters) {
         xQueueOverwrite(xMotionQueue, &result);
         /* Release IMU_Task */
         xTaskNotifyGive(xIMUTaskHandle);
+        heartbeat_set(HB_CLASSIFIER_TASK);
     }
 }

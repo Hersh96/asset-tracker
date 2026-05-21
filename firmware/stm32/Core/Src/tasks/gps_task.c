@@ -1,5 +1,6 @@
 #include "tasks/gps_task.h"
 #include "drivers/neo6m.h"
+#include "tasks/watchdog_task.h"
 #include "types.h"
 #include "main.h"          /* huart1 extern */
 #include "task.h"
@@ -21,6 +22,7 @@ void GPS_Task(void *pvParameters) {
         if (neo6m_get_fix(&s_gps, &fix)) {
             xQueueOverwrite(xGpsQueue, &fix);
         }
+        heartbeat_set(HB_GPS_TASK);
         vTaskDelay(pdMS_TO_TICKS(100));
     }
 }
