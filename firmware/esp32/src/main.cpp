@@ -11,6 +11,17 @@ void setup() {
     mqtt_client_init();
     uart_bridge_init();
     ota_manager_init();
+
+    mqtt_client_set_cmd_callback([](const char *payload) {
+        ota_manager_handle_cmd(payload);
+    });
+    uart_bridge_set_callback([](const UartFrame &f) {
+        if (f.type == UART_MSG_TELEMETRY) {
+            char json[256] = {0};
+            memcpy(json, f.payload, f.len < 255 ? f.len : 255);
+            mqtt_client_publish("tracker/telemetry", json);
+        }
+    });
 }
 
 void loop() {
