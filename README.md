@@ -1,10 +1,10 @@
 # IoT Asset Tracker with Edge Motion Intelligence
 
-[![CI](https://github.com/YOUR_USERNAME/asset-tracker/actions/workflows/build.yml/badge.svg)](https://github.com/YOUR_USERNAME/asset-tracker/actions)
+[![CI](https://github.com/hersh96/asset-tracker/actions/workflows/build.yml/badge.svg)](https://github.com/hersh96/asset-tracker/actions)
 
 GPS asset tracker with on-device FFT motion classification. STM32 Nucleo F446RE + ESP32 → Mosquitto → InfluxDB → Grafana.
 
-**[Interactive Block Diagram →](https://YOUR_USERNAME.github.io/asset-tracker/)**
+**[Interactive Block Diagram →](https://hersh96.github.io/asset-tracker/)**
 
 ## Features
 
