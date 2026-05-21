@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure CMake
+        run: cmake -S tests -B tests/build
+      - name: Build tests
+        run: cmake --build tests/build
+      - name: Run tests
+        run: ctest --test-dir tests/build --output-on-failure
+
+  compile-stm32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install arm-none-eabi-gcc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi
+      - name: Build STM32 firmware
+        run: |
+          cd firmware/stm32
+          make -f Makefile all
+        # Note: export a Makefile from STM32CubeIDE (Project > Export > Makefile)
+
+  compile-esp32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: ${{ runner.os }}-pio-${{ hashFiles('firmware/esp32/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build ESP32 firmware
+        run: cd firmware/esp32 && pio run
+
+  deploy-diagram:
+    runs-on: ubuntu-latest
+    needs: [host-tests, compile-stm32, compile-esp32]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy diagram to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./diagram
+          publish_branch: gh-pages
