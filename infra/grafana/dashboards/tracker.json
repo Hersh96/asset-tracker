@@ -1,0 +1,20 @@
+{
+  "title": "Asset Tracker",
+  "uid": "asset-tracker-v1",
+  "schemaVersion": 38,
+  "version": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Motion State",
+      "id": 1,
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "datasource": {"type": "influxdb", "uid": "InfluxDB"},
+      "targets": [
+        {
+          "query": "from(bucket: \"telemetry\") |> range(start: -5m) |> filter(fn: (r) => r._measurement == \"tracker_telemetry\") |> filter(fn: (r) => r._field == \"speed_kmh\") |> last()"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"id":"mqtt-in","type":"mqtt in","topic":"tracker/telemetry","broker":"mosquitto-broker","x":100,"y":100,"wires":[["json-parse"]]},
+  {"id":"json-parse","type":"json","x":280,"y":100,"wires":[["influx-out"]]},
+  {"id":"influx-out","type":"influxdb out","influxdb":"influx-cfg","measurement":"tracker_telemetry","x":480,"y":100,"wires":[]},
+  {"id":"mosquitto-broker","type":"mqtt-broker","broker":"mosquitto","port":"1883"},
+  {"id":"influx-cfg","type":"influxdb","hostname":"influxdb","port":"8086","protocol":"http","database":"telemetry","name":"InfluxDB"}
+]
