@@ -1,0 +1,20 @@
+# STM32CubeIDE
+firmware/stm32/Debug/
+firmware/stm32/Release/
+firmware/stm32/.settings/
+firmware/stm32/.cproject
+firmware/stm32/.project
+
+# PlatformIO
+firmware/esp32/.pio/
+firmware/esp32/.vscode/
+
+# CMake / host tests
+tests/build/
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Secrets
+infra/.env
