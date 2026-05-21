@@ -18,7 +18,7 @@ void setup() {
     uart_bridge_set_callback([](const UartFrame &f) {
         if (f.type == UART_MSG_TELEMETRY) {
             char json[256] = {0};
-            memcpy(json, f.payload, f.len < 255 ? f.len : 255);
+            memcpy(json, f.payload, f.len < sizeof(json) - 1 ? f.len : sizeof(json) - 1);
             mqtt_client_publish("tracker/telemetry", json);
         }
     });

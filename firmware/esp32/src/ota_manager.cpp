@@ -73,7 +73,7 @@ void ota_manager_handle_cmd(const char *json) {
     const char *cmd    = doc["cmd"];
     const char *target = doc["target"];
     const char *url    = doc["url"];
-    if (!cmd || strcmp(cmd, "ota") != 0 || !url) return;
+    if (!cmd || strcmp(cmd, "ota") != 0 || !target || !url) return;
     if (strcmp(target, "esp32") == 0) esp32_ota(url);
     else if (strcmp(target, "stm32") == 0) stm32_ota(url);
 }
