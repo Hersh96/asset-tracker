@@ -69,7 +69,7 @@ static void stm32_ota(const char *url) {
 
 void ota_manager_handle_cmd(const char *json) {
     JsonDocument doc;
-    if (deserializeJson(doc, json) != DeserializationOK) return;
+    if (deserializeJson(doc, json) != DeserializationError::Ok) return;
     const char *cmd    = doc["cmd"];
     const char *target = doc["target"];
     const char *url    = doc["url"];

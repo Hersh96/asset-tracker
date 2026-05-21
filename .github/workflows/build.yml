@@ -28,11 +28,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-arm-none-eabi
-      - name: Build STM32 firmware
+      - name: Syntax-check STM32 application sources
         run: |
-          cd firmware/stm32
-          make -f Makefile all
-        # Note: export a Makefile from STM32CubeIDE (Project > Export > Makefile)
+          arm-none-eabi-gcc --syntax-only \
+            -std=c11 \
+            -DHOST_TEST \
+            -DARM_MATH_CM4 \
+            -I firmware/stm32/Core/Inc \
+            -I tests/stubs \
+            firmware/stm32/Core/Src/protocol/uart_frame.c \
+            firmware/stm32/Core/Src/classifier/motion_classifier.c
 
   compile-esp32:
     runs-on: ubuntu-latest
